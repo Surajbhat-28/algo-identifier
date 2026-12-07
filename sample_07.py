@@ -1,11 +1,16 @@
-def bs(a, t):
-    l, r = 0, len(a) - 1
-    while l <= r:
-        m = (l + r) // 2
-        if a[m] == t:
-            return m
-        if a[m] < t:
-            l = m + 1
-        else:
-            r = m - 1
-    return -1
+from collections import deque
+
+def has_path(graph, src, dst):
+    if src == dst:
+        return True
+    visited = {src}
+    q = deque([src])
+    while q:
+        u = q.popleft()
+        for v in graph[u]:
+            if v == dst:
+                return True
+            if v not in visited:
+                visited.add(v)
+                q.append(v)
+    return False

@@ -1,15 +1,22 @@
 #include <vector>
-#include <algorithm>
-void fastBubble(std::vector<int>& values) {
-    int bound = static_cast<int>(values.size()) - 1;
-    while (bound > 0) {
-        int nextBound = 0;
-        for (int i = 0; i < bound; ++i) {
-            if (values[i] > values[i + 1]) {
-                std::swap(values[i], values[i + 1]);
-                nextBound = i;
+#include <queue>
+
+bool canReach(const std::vector<std::vector<int>>& adj, int src, int dst) {
+    if (src == dst) return true;
+    std::vector<bool> vis(adj.size(), false);
+    std::queue<int> q;
+    vis[src] = true;
+    q.push(src);
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int v : adj[u]) {
+            if (v == dst) return true;
+            if (!vis[v]) {
+                vis[v] = true;
+                q.push(v);
             }
         }
-        bound = nextBound;
     }
+    return false;
 }

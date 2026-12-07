@@ -1,11 +1,18 @@
-def upper_bound_find(values, x):
-    l, r = 0, len(values)
-    while l < r:
-        m = (l + r) >> 1
-        if values[m] <= x:
-            l = m + 1
-        else:
-            r = m
-    if l > 0 and values[l - 1] == x:
-        return l - 1
-    return -1
+from collections import deque
+
+def level_order(graph, start):
+    q = deque([start])
+    visited = {start}
+    levels = []
+    while q:
+        size = len(q)
+        layer = []
+        for _ in range(size):
+            curr = q.popleft()
+            layer.append(curr)
+            for nb in graph[curr]:
+                if nb not in visited:
+                    visited.add(nb)
+                    q.append(nb)
+        levels.append(layer)
+    return levels

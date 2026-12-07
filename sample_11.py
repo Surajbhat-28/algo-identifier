@@ -1,13 +1,12 @@
-def first_pos(vec, target):
-    lo, hi = 0, len(vec) - 1
-    ans = -1
-    while lo <= hi:
-        mid = (lo + hi) // 2
-        if vec[mid] == target:
-            ans = mid
-            hi = mid - 1
-        elif vec[mid] < target:
-            lo = mid + 1
-        else:
-            hi = mid - 1
-    return ans
+from collections import deque
+
+def bfs_parents(adj, root):
+    parent = {root: None}
+    q = deque([root])
+    while q:
+        node = q.popleft()
+        for nxt in adj[node]:
+            if nxt not in parent:
+                parent[nxt] = node
+                q.append(nxt)
+    return parent

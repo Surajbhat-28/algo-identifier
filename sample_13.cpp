@@ -1,14 +1,20 @@
-void sortArray(int nums[], int size) {
-    for (int pass = 0; pass < size - 1; pass++) {
-        bool swapped = false;
-        for (int k = 0; k < size - pass - 1; k++) {
-            if (nums[k] > nums[k + 1]) {
-                int temp = nums[k];
-                nums[k] = nums[k + 1];
-                nums[k + 1] = temp;
-                swapped = true;
+#include <vector>
+#include <queue>
+
+std::vector<int> shortestPath(int n, const std::vector<std::vector<int>>& graph, int src) {
+    std::vector<int> dist(n, -1);
+    std::queue<int> q;
+    dist[src] = 0;
+    q.push(src);
+    while (!q.empty()) {
+        int cur = q.front();
+        q.pop();
+        for (int nxt : graph[cur]) {
+            if (dist[nxt] == -1) {
+                dist[nxt] = dist[cur] + 1;
+                q.push(nxt);
             }
         }
-        if (!swapped) break;
     }
+    return dist;
 }

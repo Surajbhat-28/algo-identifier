@@ -1,16 +1,22 @@
 #include <vector>
-#include <utility>
+#include <queue>
 
-template <typename T>
-void bubble(std::vector<T>& items) {
-    for (int end = static_cast<int>(items.size()) - 1; end > 0; --end) {
-        bool ok = true;
-        for (int p = 0; p < end; ++p) {
-            if (items[p] > items[p + 1]) {
-                std::swap(items[p], items[p + 1]);
-                ok = false;
+std::vector<int> matrixBfs(const std::vector<std::vector<int>>& mat, int s) {
+    int n = mat.size();
+    std::vector<int> vis(n, 0), order;
+    std::queue<int> q;
+    vis[s] = 1;
+    q.push(s);
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        order.push_back(u);
+        for (int v = 0; v < n; ++v) {
+            if (mat[u][v] && !vis[v]) {
+                vis[v] = 1;
+                q.push(v);
             }
         }
-        if (ok) return;
     }
+    return order;
 }

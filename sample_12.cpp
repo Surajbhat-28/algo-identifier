@@ -1,14 +1,23 @@
 #include <vector>
+#include <queue>
 using namespace std;
 
-int binarySearch(const vector<int>& arr, int target) {
-    int left = 0;
-    int right = static_cast<int>(arr.size()) - 1;
-    while (left <= right) {
-        int mid = left + (right - left) / 2;
-        if (arr[mid] == target) return mid;
-        if (arr[mid] < target) left = mid + 1;
-        else right = mid - 1;
+vector<int> bfs(int n, const vector<vector<int>>& adj, int start) {
+    vector<bool> visited(n, false);
+    vector<int> order;
+    queue<int> q;
+    visited[start] = true;
+    q.push(start);
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        order.push_back(u);
+        for (int v : adj[u]) {
+            if (!visited[v]) {
+                visited[v] = true;
+                q.push(v);
+            }
+        }
     }
-    return -1;
+    return order;
 }

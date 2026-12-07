@@ -1,18 +1,22 @@
 #include <vector>
-void doBubble(std::vector<int>& list) {
-    int n = list.size();
-    if (n < 2) return;
-    bool swapped;
-    do {
-        swapped = false;
-        for (int i = 1; i < n; ++i) {
-            if (list[i - 1] > list[i]) {
-                int c = list[i - 1];
-                list[i - 1] = list[i];
-                list[i] = c;
-                swapped = true;
+#include <queue>
+
+std::vector<int> multiSourceBfs(int n, const std::vector<std::vector<int>>& adj, const std::vector<int>& sources) {
+    std::vector<int> dist(n, -1);
+    std::queue<int> q;
+    for (int s : sources) {
+        dist[s] = 0;
+        q.push(s);
+    }
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int v : adj[u]) {
+            if (dist[v] == -1) {
+                dist[v] = dist[u] + 1;
+                q.push(v);
             }
         }
-        --n;
-    } while (swapped);
+    }
+    return dist;
 }

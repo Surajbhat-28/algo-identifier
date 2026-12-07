@@ -1,9 +1,13 @@
-def rec_bsearch(nums, key, lo, hi):
-    if lo > hi:
-        return -1
-    m = (lo + hi) // 2
-    if nums[m] == key:
-        return m
-    if nums[m] > key:
-        return rec_bsearch(nums, key, lo, m - 1)
-    return rec_bsearch(nums, key, m + 1, hi)
+from collections import deque
+
+def shortest_distances(adj, src, n):
+    dist = [-1] * n
+    dist[src] = 0
+    q = deque([src])
+    while q:
+        u = q.popleft()
+        for v in adj[u]:
+            if dist[v] == -1:
+                dist[v] = dist[u] + 1
+                q.append(v)
+    return dist

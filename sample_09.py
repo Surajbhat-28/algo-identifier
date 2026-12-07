@@ -1,11 +1,10 @@
-def search_desc(scores, target):
-    lo, hi = 0, len(scores) - 1
-    while lo <= hi:
-        mid = lo + (hi - lo) // 2
-        if scores[mid] == target:
-            return mid
-        elif scores[mid] > target:
-            lo = mid + 1
-        else:
-            hi = mid - 1
-    return -1
+from collections import deque
+def g(adj, s):
+    vis, q, res = {s}, deque([s]), []
+    while q:
+        u = q.popleft()
+        res.append(u)
+        for v in adj[u]:
+            if v not in vis:
+                vis.add(v); q.append(v)
+    return res

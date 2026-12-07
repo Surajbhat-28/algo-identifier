@@ -1,11 +1,12 @@
-def lower_bound(seq, target):
-    lo, hi = 0, len(seq)
-    while lo < hi:
-        mid = (lo + hi) // 2
-        if seq[mid] < target:
-            lo = mid + 1
-        else:
-            hi = mid
-    if lo < len(seq) and seq[lo] == target:
-        return lo
-    return -1
+def traverse_breadth(adj_list, root):
+    seen = {root}
+    frontier = [root]
+    result = []
+    while len(frontier) > 0:
+        cur = frontier.pop(0)
+        result.append(cur)
+        for nxt in adj_list.get(cur, []):
+            if nxt not in seen:
+                seen.add(nxt)
+                frontier.append(nxt)
+    return result

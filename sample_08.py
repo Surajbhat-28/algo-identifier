@@ -1,12 +1,16 @@
-def exists_sorted(nums, target):
-    low = 0
-    high = len(nums) - 1
-    while low <= high:
-        mid = (low + high) // 2
-        if nums[mid] == target:
-            return True
-        if nums[mid] < target:
-            low = mid + 1
-        else:
-            high = mid - 1
-    return False
+from collections import deque
+
+def matrix_bfs(mat, start):
+    n = len(mat)
+    vis = [False] * n
+    vis[start] = True
+    q = deque([start])
+    order = []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in range(n):
+            if mat[u][v] and not vis[v]:
+                vis[v] = True
+                q.append(v)
+    return order
