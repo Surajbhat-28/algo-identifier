@@ -1,17 +1,13 @@
-def sort_list(values):
-    n = len(values)
-    if n < 2:
-        return list(values)
-    pivot_split = n // 2
-    a = sort_list(values[:pivot_split])
-    b = sort_list(values[pivot_split:])
-    combined = []
-    i = j = 0
-    while i < len(a) or j < len(b):
-        if j == len(b) or (i < len(a) and a[i] <= b[j]):
-            combined.append(a[i])
-            i += 1
+def first_pos(vec, target):
+    lo, hi = 0, len(vec) - 1
+    ans = -1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if vec[mid] == target:
+            ans = mid
+            hi = mid - 1
+        elif vec[mid] < target:
+            lo = mid + 1
         else:
-            combined.append(b[j])
-            j += 1
-    return combined
+            hi = mid - 1
+    return ans

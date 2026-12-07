@@ -1,13 +1,12 @@
-def ms(a):
-    if len(a) <= 1:
-        return a
-    m = len(a) // 2
-    l, r = ms(a[:m]), ms(a[m:])
-    res = []
-    i = j = 0
-    while i < len(l) and j < len(r):
-        if l[i] <= r[j]:
-            res.append(l[i]); i += 1
+def exists_sorted(nums, target):
+    low = 0
+    high = len(nums) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if nums[mid] == target:
+            return True
+        if nums[mid] < target:
+            low = mid + 1
         else:
-            res.append(r[j]); j += 1
-    return res + l[i:] + r[j:]
+            high = mid - 1
+    return False

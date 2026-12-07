@@ -1,16 +1,12 @@
 #include <vector>
-void mergeDesc(std::vector<int>& v, int l, int r) {
-    if (l >= r) return;
-    int m = l + (r - l) / 2;
-    mergeDesc(v, l, m);
-    mergeDesc(v, m + 1, r);
-    std::vector<int> buf;
-    int i = l, j = m + 1;
-    while (i <= m && j <= r) {
-        if (v[i] >= v[j]) buf.push_back(v[i++]);
-        else buf.push_back(v[j++]);
+#include <utility>
+void bubbleSmallestLeft(std::vector<int>& seq) {
+    int n = seq.size();
+    for (int i = 0; i < n; ++i) {
+        for (int j = n - 1; j > i; --j) {
+            if (seq[j] < seq[j - 1]) {
+                std::swap(seq[j], seq[j - 1]);
+            }
+        }
     }
-    while (i <= m) buf.push_back(v[i++]);
-    while (j <= r) buf.push_back(v[j++]);
-    for (size_t k = 0; k < buf.size(); ++k) v[l + k] = buf[k];
 }

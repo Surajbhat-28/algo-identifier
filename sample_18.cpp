@@ -1,23 +1,11 @@
-#include <vector>
-
-template <typename T>
-void mergeRange(std::vector<T>& vec, int lo, int mid, int hi) {
-    std::vector<T> aux(hi - lo + 1);
-    int i = lo, j = mid + 1, k = 0;
-    while (i <= mid && j <= hi) {
-        if (vec[i] <= vec[j]) aux[k++] = vec[i++];
-        else aux[k++] = vec[j++];
+void ptrSort(int* begin, int n) {
+    for (int i = 0; i < n - 1; ++i) {
+        for (int j = 0; j < n - i - 1; ++j) {
+            if (*(begin + j) > *(begin + j + 1)) {
+                int tmp = *(begin + j);
+                *(begin + j) = *(begin + j + 1);
+                *(begin + j + 1) = tmp;
+            }
+        }
     }
-    while (i <= mid) aux[k++] = vec[i++];
-    while (j <= hi) aux[k++] = vec[j++];
-    for (int p = 0; p < k; ++p) vec[lo + p] = aux[p];
-}
-
-template <typename T>
-void sortTemplate(std::vector<T>& vec, int lo, int hi) {
-    if (lo >= hi) return;
-    int mid = lo + (hi - lo) / 2;
-    sortTemplate(vec, lo, mid);
-    sortTemplate(vec, mid + 1, hi);
-    mergeRange(vec, lo, mid, hi);
 }

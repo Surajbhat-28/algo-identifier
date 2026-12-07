@@ -1,20 +1,14 @@
-#include <vector>
-
-void combineHalves(std::vector<int>& v, int l, int m, int r, std::vector<int>& buf) {
-    int i = l, j = m + 1, k = l;
-    while (i <= m && j <= r) {
-        if (v[i] <= v[j]) buf[k++] = v[i++];
-        else buf[k++] = v[j++];
+void sortArray(int nums[], int size) {
+    for (int pass = 0; pass < size - 1; pass++) {
+        bool swapped = false;
+        for (int k = 0; k < size - pass - 1; k++) {
+            if (nums[k] > nums[k + 1]) {
+                int temp = nums[k];
+                nums[k] = nums[k + 1];
+                nums[k + 1] = temp;
+                swapped = true;
+            }
+        }
+        if (!swapped) break;
     }
-    while (i <= m) buf[k++] = v[i++];
-    while (j <= r) buf[k++] = v[j++];
-    for (int p = l; p <= r; ++p) v[p] = buf[p];
-}
-
-void sortHelper(std::vector<int>& v, int l, int r, std::vector<int>& buf) {
-    if (l >= r) return;
-    int m = (l + r) >> 1;
-    sortHelper(v, l, m, buf);
-    sortHelper(v, m + 1, r, buf);
-    combineHalves(v, l, m, r, buf);
 }

@@ -1,23 +1,15 @@
 #include <vector>
-class MergeSolver {
-    void mergeVec(std::vector<int>& a, int l, int m, int r) {
-        std::vector<int> L(a.begin() + l, a.begin() + m + 1);
-        std::vector<int> R(a.begin() + m + 1, a.begin() + r + 1);
-        size_t i = 0, j = 0;
-        int k = l;
-        while (i < L.size() && j < R.size()) {
-            a[k++] = (L[i] <= R[j]) ? L[i++] : R[j++];
+#include <algorithm>
+void fastBubble(std::vector<int>& values) {
+    int bound = static_cast<int>(values.size()) - 1;
+    while (bound > 0) {
+        int nextBound = 0;
+        for (int i = 0; i < bound; ++i) {
+            if (values[i] > values[i + 1]) {
+                std::swap(values[i], values[i + 1]);
+                nextBound = i;
+            }
         }
-        while (i < L.size()) a[k++] = L[i++];
-        while (j < R.size()) a[k++] = R[j++];
+        bound = nextBound;
     }
-public:
-    void sort(std::vector<int>& a, int l, int r) {
-        if (l < r) {
-            int m = (l + r) / 2;
-            sort(a, l, m);
-            sort(a, m + 1, r);
-            mergeVec(a, l, m, r);
-        }
-    }
-};
+}

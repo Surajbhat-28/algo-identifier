@@ -1,13 +1,16 @@
 #include <vector>
-void ms(std::vector<int>& a, int l, int r) {
-    if (l >= r) return;
-    int m = (l + r) / 2;
-    ms(a, l, m);
-    ms(a, m + 1, r);
-    std::vector<int> t;
-    int i = l, j = m + 1;
-    while (i <= m && j <= r) t.push_back(a[i] <= a[j] ? a[i++] : a[j++]);
-    while (i <= m) t.push_back(a[i++]);
-    while (j <= r) t.push_back(a[j++]);
-    for (int k = 0; k < (int)t.size(); ++k) a[l + k] = t[k];
+#include <utility>
+
+template <typename T>
+void bubble(std::vector<T>& items) {
+    for (int end = static_cast<int>(items.size()) - 1; end > 0; --end) {
+        bool ok = true;
+        for (int p = 0; p < end; ++p) {
+            if (items[p] > items[p + 1]) {
+                std::swap(items[p], items[p + 1]);
+                ok = false;
+            }
+        }
+        if (ok) return;
+    }
 }

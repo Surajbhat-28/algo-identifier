@@ -1,16 +1,11 @@
-def sort_items(items):
-    if len(items) <= 1:
-        return items
-    mid = len(items) >> 1
-    first = sort_items(items[:mid])
-    second = sort_items(items[mid:])
-    merged = []
-    i = j = 0
-    while i < len(first) and j < len(second):
-        if first[i] < second[j]:
-            merged.append(first[i])
-            i += 1
+def bs(a, t):
+    l, r = 0, len(a) - 1
+    while l <= r:
+        m = (l + r) // 2
+        if a[m] == t:
+            return m
+        if a[m] < t:
+            l = m + 1
         else:
-            merged.append(second[j])
-            j += 1
-    return merged + first[i:] + second[j:]
+            r = m - 1
+    return -1
